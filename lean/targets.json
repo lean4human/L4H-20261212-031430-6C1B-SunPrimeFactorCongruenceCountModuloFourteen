@@ -31,11 +31,11 @@
         "locator": "Zhi-Wei Sun, On a pair of zeta functions, author version thirteen, 2016. Page eight, Conjecture One dot Two, case of modulus fourteen.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun posed this conjecture and gave the threshold for modulus fourteen on the basis of computation.",
-        "revision": "ef9d05950c649f02ad57bdcbaa3091f466340a9e",
-        "sha256": "5ae028e189d743e4b9f9f1993b0ae41ddb9c6c56770951885333f5297ed7329c"
+        "revision": "ddecb7b5b71ce964611e9a1696c7445363456ed7",
+        "sha256": "6ae2b7da319f625ddf4fac83c2c10058364a1de587485a18119852e8db0c5198"
       },
       "state": "preparing",
-      "target_digest": "481ed496025eb1d00a50f4c6fff4768d019783cdd8e8ea9cda1bcabbf05d18e2"
+      "target_digest": "b7c2090f80d6bde9ffa2e5f71a5aa5eec0cc55a0324fe19820634dc4cf9b714b"
     }
   }
 }
