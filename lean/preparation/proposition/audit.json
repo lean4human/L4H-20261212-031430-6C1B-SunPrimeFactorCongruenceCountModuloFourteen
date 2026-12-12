@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The integer one has an empty prime factorization, giving the zero count written in both languages.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The total number of prime factors is the second term in the integer difference tested for divisibility.",
+      "definitions": "Sun’s capital omega counts prime factors with repetition. Mathlib supplies that count through the arithmetic function cardFactors.",
+      "dependencies": "The definition uses the arithmetic function from Mathlib on the natural candidate.",
+      "hypotheses": "The interval begins at one, so each argument of the prime factor count is a positive natural number.",
+      "nonvacuity": "Since the cutoff is at least the threshold, the candidate set includes four, whose two equal prime factors contribute twice.",
+      "quantifiers": "For each admissible cutoff, the total prime factor count is applied to each positive integer in the candidate interval.",
+      "scope_and_credit": "Zhi-Wei Sun makes the multiplicity convention explicit in the abstract of the fixed author version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold itself is included. An integer at the right endpoint is a candidate, including when the cutoff is an integer.",
+      "clause": "cutoff-and-counting-domain",
+      "conclusion": "Membership in the natural interval from one through the natural floor expresses positivity and the upper bound by the real cutoff.",
+      "definitions": "For a nonnegative real cutoff the natural floor is the greatest natural number at most that cutoff.",
+      "dependencies": "Order-preserving natural-to-real coercion and the floor characterization give the closed integer range.",
+      "hypotheses": "The author’s threshold for modulus fourteen is four thousand one hundred seventy four, and the lower bound includes equality.",
+      "nonvacuity": "The threshold is a real cutoff satisfying the hypothesis, and the positive integer one lies in its interval.",
+      "quantifiers": "The cutoff is universally quantified over the reals under the given lower bound, and the integer candidates are enumerated for each such cutoff.",
+      "scope_and_credit": "The positive integer count and the universally quantified lower-bounded cutoff belong to Sun’s modulus fourteen case on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For candidate one the integer difference is one, which fourteen does not divide. Divisibility tests the integer difference at both endpoints.",
+      "clause": "modulo-fourteen-condition",
+      "conclusion": "The filter retains precisely those candidates for which fourteen divides the integer difference between the candidate and its total prime factor count.",
+      "definitions": "The natural candidate and its total prime factor count are cast to the integers before subtraction. The divisor is integer fourteen.",
+      "dependencies": "The filter uses decidable integer divisibility and the Mathlib function for the prime factor count.",
+      "hypotheses": "The natural binder matches the interval elements and the input of cardFactors. The explicit integer casts supply the type of the difference and divisor.",
+      "nonvacuity": "The prime twenty nine qualifies at the threshold because it has one prime factor and the resulting difference is twenty eight.",
+      "quantifiers": "At every admissible real cutoff, the same fixed-modulus predicate is evaluated for each candidate natural number.",
+      "scope_and_credit": "The condition comes from the divisibility predicate in Sun’s Conjecture One dot Two with modulus fixed at fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails the claimed comparison. Between successive integers the candidate set is constant and the quotient varies with the real cutoff.",
+      "clause": "strict-real-comparison",
+      "conclusion": "Writing the quotient on the left of a strict less-than sign expresses exactly Sun’s requirement that the count strictly exceed the quotient.",
+      "definitions": "The filtered cardinality is coerced from the naturals to the reals. The quotient is real division by fourteen.",
+      "dependencies": "The conclusion uses the finite set cardinality, its real coercion, and the real ordered field operations.",
+      "hypotheses": "The inclusive lower bound is the hypothesis of the implication and the filter determines the cardinality in its conclusion.",
+      "nonvacuity": "The antecedent holds at the threshold, so the strict inequality is required there and at every greater real cutoff.",
+      "quantifiers": "The strict inequality is required for every real cutoff meeting the antecedent and uses the count at that very cutoff.",
+      "scope_and_credit": "The strict excess and the comparison with one fourteenth of the cutoff are specified by Sun’s branch containing modulus fourteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ca687165cc2c43d5a9f0d237d4d1d18f578b05515a617a4a03471f207da111c",
+  "repository": "lean4human/L4H-20261212-031430-6C1B-SunPrimeFactorCongruenceCountModuloFourteen",
+  "reviewer_operation": "site-review-9AN_5KFiNuSpc6k1RjmBEYloKDhOcQD9AlTfZERC1o0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract gives the prime factor multiplicity convention, and the modulus fourteen entry on page eight instantiates the original strict excess branch with its inclusive threshold. The frozen statement and Lean account for every real cutoff from that threshold, the positive integer candidates up to each cutoff, the integer divisibility condition using total prime factor count, and the strict real comparison.",
+  "source_digest": "6ae2b7da319f625ddf4fac83c2c10058364a1de587485a18119852e8db0c5198",
+  "target_id": "proposition"
+}

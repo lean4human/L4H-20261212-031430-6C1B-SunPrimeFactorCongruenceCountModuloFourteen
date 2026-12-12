@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Omega(k)$ be the number of prime factors of the positive integer $k$, counted with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "ArithmeticFunction.cardFactors k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff $x$ is real and $x\\ge 4174$. The count ranges over positive integers $k$ with $k\\le x$.",
+      "id": "cutoff-and-counting-domain",
+      "lean_fragment": "∀ x : ℝ, (4174 : ℝ) ≤ x →\n    let qualifying := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 14\\mid(k-\\Omega(k))\\}",
+      "id": "modulo-fourteen-condition",
+      "lean_fragment": "fun (k : ℕ) => (14 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 14\\mid(k-\\Omega(k))\\}>\\frac{x}{14}.\n$$",
+      "id": "strict-real-comparison",
+      "lean_fragment": "x / 14 < (qualifying.card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ddecb7b5b71ce964611e9a1696c7445363456ed7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts positive integers up to each real cutoff of at least four thousand one hundred seventy four, applies the specified congruence, and requires the count to exceed one fourteenth of the cutoff.",
+      "credit": "Zhi-Wei Sun posed the conjecture in the thirteenth author version of On a pair of zeta functions and gave the threshold for modulus fourteen on the basis of computation.",
+      "motivation": "Sun asked whether the positive integers congruent to their total prime factor count modulo fourteen make up strictly more than the uniform share at every real cutoff from the stated threshold.",
+      "statement": "Let $\\Omega(k)$ be the number of prime factors of the positive integer $k$, counted with multiplicity, with $\\Omega(1)=0$.\n\nSun conjectured that every real $x\\ge 4174$ satisfies\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 14\\mid(k-\\Omega(k))\\}>\\frac{x}{14}.\n$$",
+      "title": "Sun’s conjecture on the prime-factor congruence count modulo fourteen"
+    },
+    "zh": {
+      "contribution": "形式化对从四千一百七十四起的每个实数截点，计数不超过该截点且满足指定同余的正整数，并要求个数严格超过截点的十四分之一。",
+      "credit": "孙智伟在《一对泽塔函数》作者第十三版中提出该猜想，并依据计算给出模十四情形的阈值。",
+      "motivation": "孙智伟询问，从指定阈值起，在每个实数截点内，整数与其按重数计的素因子个数模十四同余的计数是否严格超过均匀份额。",
+      "statement": "对每个正整数 $k$，令 $\\Omega(k)$ 为按重数计的素因子个数，并约定 $\\Omega(1)=0$。\n\n孙智伟猜想，对每个满足 $x\\ge 4174$ 的实数 $x$，都有\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 14\\mid(k-\\Omega(k))\\}>\\frac{x}{14}.\n$$",
+      "title": "孙智伟关于模十四素因子同余计数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031430-6C1B-SunPrimeFactorCongruenceCountModuloFourteen",
+  "review_scope": {
+    "boundary_cases": "The lower threshold is included. A positive integer equal to the cutoff belongs to the candidate set. The prime factor count of one is zero, so one gives a difference of one and fails the divisibility test.",
+    "correspondence": {
+      "conclusion": "The cardinality of the filtered set is strictly greater than the real cutoff divided by fourteen.",
+      "correspondence": "Lean uses a natural candidate for the multiplicity function, takes the difference in the integers, and compares the resulting cardinality and quotient as reals.",
+      "definitions": "The arithmetic function counts prime factors with multiplicity. The closed interval from one through the natural floor of the cutoff enumerates the positive integers used to form the count.",
+      "hypotheses": "Every real cutoff at least four thousand one hundred seventy four is covered. For each cutoff only positive integers at most that cutoff enter the divisibility test.",
+      "reviewer": "site-review-9AN_5KFiNuSpc6k1RjmBEYloKDhOcQD9AlTfZERC1o0",
+      "scope": "The frozen target is the original modulus fourteen case with Sun’s stated threshold and direction.",
+      "source_statement": "The abstract on page one defines the prime factor count with multiplicity. The strict excess branch on page eight of Conjecture One dot Two includes modulus fourteen and gives its individual threshold."
+    },
+    "dependencies": "The frozen proposition uses Mathlib for prime factor multiplicity, natural floor, finite sets and their cardinality, integer divisibility, and real division and order.",
+    "domains": "The cutoff, quotient, and final comparison use real numbers. The finite interval contains naturals, and divisibility is on integers.",
+    "nonvacuity": "The real threshold meets the antecedent and gives a nonempty interval. At this cutoff the prime twenty nine satisfies the divisibility predicate because the difference is twenty eight.",
+    "preparer": "site-publication-ddecb7b5b71ce964611e9a1696c7445363456ed7",
+    "reviewer": "site-review-9AN_5KFiNuSpc6k1RjmBEYloKDhOcQD9AlTfZERC1o0",
+    "source_sha256": "6ae2b7da319f625ddf4fac83c2c10058364a1de587485a18119852e8db0c5198",
+    "target_digest": "b7c2090f80d6bde9ffa2e5f71a5aa5eec0cc55a0324fe19820634dc4cf9b714b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, On a pair of zeta functions, author version thirteen, 2016. Page eight, Conjecture One dot Two, case of modulus fourteen.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed this conjecture and gave the threshold for modulus fourteen on the basis of computation.",
+    "revision": "ddecb7b5b71ce964611e9a1696c7445363456ed7",
+    "sha256": "6ae2b7da319f625ddf4fac83c2c10058364a1de587485a18119852e8db0c5198"
+  },
+  "source_digest": "6ae2b7da319f625ddf4fac83c2c10058364a1de587485a18119852e8db0c5198",
+  "sources": {
+    "README.md": {
+      "sha256": "6ae2b7da319f625ddf4fac83c2c10058364a1de587485a18119852e8db0c5198"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (4174 : ℝ) ≤ x →\n    let qualifying := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n      (fun (k : ℕ) => (14 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))\n    x / 14 < (qualifying.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "b7c2090f80d6bde9ffa2e5f71a5aa5eec0cc55a0324fe19820634dc4cf9b714b"
+  },
+  "target_id": "proposition"
+}

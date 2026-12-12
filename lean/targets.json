@@ -24,6 +24,30 @@
           "value": "这一特例询问，从给定阈值起，整数与其按重数计的素因子个数满足指定同余的计数，是否在每个实数截点都严格超过均匀分布所给出的份额。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower threshold is included. A positive integer equal to the cutoff belongs to the candidate set. The prime factor count of one is zero, so one gives a difference of one and fails the divisibility test.",
+        "correspondence": {
+          "conclusion": "The cardinality of the filtered set is strictly greater than the real cutoff divided by fourteen.",
+          "correspondence": "Lean uses a natural candidate for the multiplicity function, takes the difference in the integers, and compares the resulting cardinality and quotient as reals.",
+          "definitions": "The arithmetic function counts prime factors with multiplicity. The closed interval from one through the natural floor of the cutoff enumerates the positive integers used to form the count.",
+          "hypotheses": "Every real cutoff at least four thousand one hundred seventy four is covered. For each cutoff only positive integers at most that cutoff enter the divisibility test.",
+          "reviewer": "site-review-9AN_5KFiNuSpc6k1RjmBEYloKDhOcQD9AlTfZERC1o0",
+          "scope": "The frozen target is the original modulus fourteen case with Sun’s stated threshold and direction.",
+          "source_statement": "The abstract on page one defines the prime factor count with multiplicity. The strict excess branch on page eight of Conjecture One dot Two includes modulus fourteen and gives its individual threshold."
+        },
+        "dependencies": "The frozen proposition uses Mathlib for prime factor multiplicity, natural floor, finite sets and their cardinality, integer divisibility, and real division and order.",
+        "domains": "The cutoff, quotient, and final comparison use real numbers. The finite interval contains naturals, and divisibility is on integers.",
+        "evidence": {
+          "audit_sha256": "8e1b38ec29440c9b5e2d9087d84f47c43de1543694cc1e96a63f53ae9013aa84",
+          "owner_pull_request": 2,
+          "proposal_sha256": "3ca687165cc2c43d5a9f0d237d4d1d18f578b05515a617a4a03471f207da111c"
+        },
+        "nonvacuity": "The real threshold meets the antecedent and gives a nonempty interval. At this cutoff the prime twenty nine satisfies the divisibility predicate because the difference is twenty eight.",
+        "preparer": "site-publication-ddecb7b5b71ce964611e9a1696c7445363456ed7",
+        "reviewer": "site-review-9AN_5KFiNuSpc6k1RjmBEYloKDhOcQD9AlTfZERC1o0",
+        "source_sha256": "6ae2b7da319f625ddf4fac83c2c10058364a1de587485a18119852e8db0c5198",
+        "target_digest": "b7c2090f80d6bde9ffa2e5f71a5aa5eec0cc55a0324fe19820634dc4cf9b714b"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "ddecb7b5b71ce964611e9a1696c7445363456ed7",
         "sha256": "6ae2b7da319f625ddf4fac83c2c10058364a1de587485a18119852e8db0c5198"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7c2090f80d6bde9ffa2e5f71a5aa5eec0cc55a0324fe19820634dc4cf9b714b"
     }
   }
