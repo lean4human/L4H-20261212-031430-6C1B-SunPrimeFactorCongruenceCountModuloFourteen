@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Omega(k)$ be the number of prime factors of the positive integer $k$, counted with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "ArithmeticFunction.cardFactors k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff $x$ is real and $x\\ge 4174$. The count ranges over positive integers $k$ with $k\\le x$.",
+      "id": "cutoff-and-counting-domain",
+      "lean_fragment": "∀ x : ℝ, (4174 : ℝ) ≤ x →\n    let qualifying := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 14\\mid(k-\\Omega(k))\\}",
+      "id": "modulo-fourteen-condition",
+      "lean_fragment": "fun k => (14 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 14\\mid(k-\\Omega(k))\\}>\\frac{x}{14}.\n$$",
+      "id": "strict-real-comparison",
+      "lean_fragment": "x / 14 < (qualifying.card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ef9d05950c649f02ad57bdcbaa3091f466340a9e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives the count at every real cutoff from the original inclusive threshold and compares it strictly with one fourteenth of that cutoff.",
+      "credit": "Zhi-Wei Sun posed the conjecture and supplied the threshold on the basis of computation in the thirteenth author version of On a pair of zeta functions.",
+      "motivation": "Sun asked whether the number of positive integers congruent to their total prime factor count modulo fourteen always exceeds the uniform share after a specified threshold.",
+      "statement": "Let $\\Omega(k)$ be the number of prime factors of the positive integer $k$, counted with multiplicity, with $\\Omega(1)=0$.\n\nSun conjectured that every real $x\\ge 4174$ satisfies\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 14\\mid(k-\\Omega(k))\\}>\\frac{x}{14}.\n$$",
+      "title": "Sun’s conjecture on the prime-factor congruence count modulo fourteen"
+    },
+    "zh": {
+      "contribution": "形式化取从原文阈值起的每个实数截点，计数不超过该截点且满足同余条件的正整数，并要求个数严格超过截点的十四分之一。",
+      "credit": "孙智伟在《一对泽塔函数》作者第十三版中提出该猜想，并依据计算给出模十四的阈值。",
+      "motivation": "孙智伟询问，整数与其按重数计的素因子个数满足模十四同余的计数，是否从给定阈值起始终严格超过均匀份额。",
+      "statement": "对每个正整数 $k$，令 $\\Omega(k)$ 为按重数计的素因子个数，并约定 $\\Omega(1)=0$。\n\n孙智伟猜想，对每个满足 $x\\ge 4174$ 的实数 $x$，都有\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 14\\mid(k-\\Omega(k))\\}>\\frac{x}{14}.\n$$",
+      "title": "孙智伟关于模十四素因子同余计数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031430-6C1B-SunPrimeFactorCongruenceCountModuloFourteen",
+  "review_scope": {
+    "boundary_cases": "The threshold and integer endpoint are included. The prime factor count for one agrees with the empty prime factorization.",
+    "correspondence": {
+      "conclusion": "The number of eligible positive integers is strictly greater than the real cutoff divided by fourteen.",
+      "correspondence": "A closed natural interval through the natural floor gives the integer candidates. The integer divisibility filter and real comparison implement the source formula.",
+      "definitions": "The abstract defines the total number of prime factors with multiplicity. The Lean arithmetic function supplies this count on positive integers.",
+      "hypotheses": "Every real cutoff at least four thousand one hundred seventy four is allowed. The counted positive integers are at most that cutoff.",
+      "reviewer": "site-review-KK5I8VvbaI_9EFI6A1fukNKF2exkiKnYNlWrZ2qxJMg",
+      "scope": "The target fixes the modulus fourteen case using the separate cutoff given by the original proposer.",
+      "source_statement": "Page eight of the fixed author version states the modulus fourteen case of Conjecture One dot Two and gives its threshold."
+    },
+    "dependencies": "The frozen statement uses Mathlib for prime factor multiplicity, natural floor, finite sets, integer divisibility, and casts and order on real numbers.",
+    "domains": "Cutoffs and the comparison are real. The finite counting interval uses natural numbers and the divisibility difference uses integers.",
+    "nonvacuity": "The real threshold satisfies the hypothesis and has positive integers in its interval. Twenty nine satisfies the congruence at that cutoff.",
+    "preparer": "site-publication-ef9d05950c649f02ad57bdcbaa3091f466340a9e",
+    "reviewer": "site-review-KK5I8VvbaI_9EFI6A1fukNKF2exkiKnYNlWrZ2qxJMg",
+    "source_sha256": "5ae028e189d743e4b9f9f1993b0ae41ddb9c6c56770951885333f5297ed7329c",
+    "target_digest": "481ed496025eb1d00a50f4c6fff4768d019783cdd8e8ea9cda1bcabbf05d18e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, On a pair of zeta functions, author version thirteen, 2016. Page eight, Conjecture One dot Two, case of modulus fourteen.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed this conjecture and gave the threshold for modulus fourteen on the basis of computation.",
+    "revision": "ef9d05950c649f02ad57bdcbaa3091f466340a9e",
+    "sha256": "5ae028e189d743e4b9f9f1993b0ae41ddb9c6c56770951885333f5297ed7329c"
+  },
+  "source_digest": "5ae028e189d743e4b9f9f1993b0ae41ddb9c6c56770951885333f5297ed7329c",
+  "sources": {
+    "README.md": {
+      "sha256": "5ae028e189d743e4b9f9f1993b0ae41ddb9c6c56770951885333f5297ed7329c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (4174 : ℝ) ≤ x →\n    let qualifying := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n      (fun k => (14 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))\n    x / 14 < (qualifying.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "481ed496025eb1d00a50f4c6fff4768d019783cdd8e8ea9cda1bcabbf05d18e2"
+  },
+  "target_id": "proposition"
+}
