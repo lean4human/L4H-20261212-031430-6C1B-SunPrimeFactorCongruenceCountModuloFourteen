@@ -24,6 +24,30 @@
           "value": "这一特例询问，从给定阈值起，整数与其按重数计的素因子个数满足指定同余的计数，是否在每个实数截点都严格超过均匀分布所给出的份额。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold and integer endpoint are included. The prime factor count for one agrees with the empty prime factorization.",
+        "correspondence": {
+          "conclusion": "The number of eligible positive integers is strictly greater than the real cutoff divided by fourteen.",
+          "correspondence": "A closed natural interval through the natural floor gives the integer candidates. The integer divisibility filter and real comparison implement the source formula.",
+          "definitions": "The abstract defines the total number of prime factors with multiplicity. The Lean arithmetic function supplies this count on positive integers.",
+          "hypotheses": "Every real cutoff at least four thousand one hundred seventy four is allowed. The counted positive integers are at most that cutoff.",
+          "reviewer": "site-review-KK5I8VvbaI_9EFI6A1fukNKF2exkiKnYNlWrZ2qxJMg",
+          "scope": "The target fixes the modulus fourteen case using the separate cutoff given by the original proposer.",
+          "source_statement": "Page eight of the fixed author version states the modulus fourteen case of Conjecture One dot Two and gives its threshold."
+        },
+        "dependencies": "The frozen statement uses Mathlib for prime factor multiplicity, natural floor, finite sets, integer divisibility, and casts and order on real numbers.",
+        "domains": "Cutoffs and the comparison are real. The finite counting interval uses natural numbers and the divisibility difference uses integers.",
+        "evidence": {
+          "audit_sha256": "41696dea0fdfbfc797c6c266763dab2d4e3c49417861af19c09ac2b348604737",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f9d0de56328a690a6e592994d9899097e631399844345e94d4b39e3d53200a9"
+        },
+        "nonvacuity": "The real threshold satisfies the hypothesis and has positive integers in its interval. Twenty nine satisfies the congruence at that cutoff.",
+        "preparer": "site-publication-ef9d05950c649f02ad57bdcbaa3091f466340a9e",
+        "reviewer": "site-review-KK5I8VvbaI_9EFI6A1fukNKF2exkiKnYNlWrZ2qxJMg",
+        "source_sha256": "5ae028e189d743e4b9f9f1993b0ae41ddb9c6c56770951885333f5297ed7329c",
+        "target_digest": "481ed496025eb1d00a50f4c6fff4768d019783cdd8e8ea9cda1bcabbf05d18e2"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "ef9d05950c649f02ad57bdcbaa3091f466340a9e",
         "sha256": "5ae028e189d743e4b9f9f1993b0ae41ddb9c6c56770951885333f5297ed7329c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "481ed496025eb1d00a50f4c6fff4768d019783cdd8e8ea9cda1bcabbf05d18e2"
     }
   }
